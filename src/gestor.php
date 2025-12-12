@@ -21,7 +21,7 @@
             return null;
         }
 
-        public function actualizar($id, $nuevoTitulo, $nuevoArtista,){
+        public function actualizar($id, $nuevoTitulo, $nuevoArtista){
             $indice = $this->buscarIndicePorId($id);
 
             if ($indice!==null){
