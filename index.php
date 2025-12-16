@@ -2,25 +2,25 @@
 require_once "autoload.php";
 session_start();
 
-$gestor = new GestorProducto();
+$gestor = new Gestor();
 
 // OPERACIONES DEL CRUD
 $accion = $_GET['accion'] ?? null;
 
 if ($accion === 'crear') {
     $id = uniqid();
-    $nombre = $_POST['nombre'];
-    $precio = $_POST['precio'];
+    $titulo = $_POST['titulo'];
+    $artista = $_POST['artista'];
 
-    $producto = new Producto($id, $nombre, $precio);
-    $gestor->agregar($producto);
+    $musica = new Musica($id, $titulo, $artista);
+    $gestor->agregar($musica);
 
     header("Location: index.php");
     exit;
 }
 
 if ($accion === 'editar') {
-    $gestor->actualizar($_POST['id'], $_POST['nombre'], $_POST['precio']);
+    $gestor->actualizar($_POST['id'], $_POST['titulo'], $_POST['artista']);
     header("Location: index.php");
     exit;
 }
@@ -37,7 +37,7 @@ if ($accion === 'borrar') {
     exit;
 }
 
-$productos = $gestor->listar();
+$musica = $gestor->listar();
 ?>
 
 <!DOCTYPE html>
@@ -53,11 +53,11 @@ $productos = $gestor->listar();
 <h2>Crear Producto</h2>
 
 <form method="POST" action="index.php?accion=crear" style="display:inline;">
-    Nombre: 
-    <input type="text" name="nombre" required>
+    Titulo: 
+    <input type="text" name="titulo" required>
 
-    Precio: 
-    <input type="number" step="1" name="precio" required>
+    Artista: 
+    <input type="text" name="artista" required>
 
     <button type="submit">Agregar</button>
 </form>
@@ -67,7 +67,7 @@ $productos = $gestor->listar();
 <!-- LISTADO -->
 <h2>Listado de Productos</h2>
 
-<?php if (empty($productos)): ?>
+<?php if (empty($musica)): ?>
     <p>No hay productos aún.</p>
 <?php else: ?>
 
@@ -79,17 +79,17 @@ $productos = $gestor->listar();
         <th>Acciones</th>
     </tr>
 
-    <?php foreach ($productos as $p): ?>
+    <?php foreach ($musica as $m): ?>
     <tr>
-        <td><?= $p->getId() ?></td>
-        <td><?= $p->getNombre() ?></td>
-        <td><?= $p->getPrecio() ?></td>
+        <td><?= $m->getId() ?></td>
+        <td><?= $m->getTitulo() ?></td>
+        <td><?= $m->getArtista() ?></td>
         <td>
             <!-- Botón Editar -->
             <form method="POST" action="index.php?accion=editar" style="display:inline;">
                 <input type="hidden" name="id" value="<?= $p->getId() ?>">
-                Nombre: <input type="text" name="nombre" value="<?= $p->getNombre() ?>" required>
-                Precio: <input type="number" step="1" name="precio" value="<?= $p->getPrecio() ?>" required>
+                Titulo: <input type="text" name="nombre" value="<?= $p->getTitulo() ?>" required>
+                Artista: <input type="text" name="precio" value="<?= $p->getArtista() ?>" required>
                 <button type="submit">Editar</button>
             </form>
 
