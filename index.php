@@ -94,7 +94,7 @@ $musica = $gestor->listar();
             </form>
 
             <!-- Botón Eliminar -->
-            <a href="index.php?accion=eliminar&id=<?= $p->getId() ?>">Eliminar</a>
+            <a href="index.php?accion=eliminar&id=<?= $musica->getId() ?>">Eliminar</a>
         </td>
     </tr>
     <?php endforeach; ?>
