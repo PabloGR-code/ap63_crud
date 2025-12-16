@@ -7,7 +7,7 @@
         protected $artista;
         
 
-        public function __construct($titulo="", $artista="", $id="") {
+        public function __construct($id="", $titulo="", $artista="") {
             $this->id=$id;
             $this->titulo = $titulo;
             $this->artista= $artista;
