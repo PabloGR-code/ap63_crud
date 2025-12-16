@@ -4,8 +4,8 @@
 
         protected $duracion;
 
-        public function __construct($duracion, $titulo="", $artista="", $id="") {
-            parent::__construct($titulo, $artista, $id);
+        public function __construct($id="", $duracion, $titulo="", $artista="") {
+            parent::__construct($id, $titulo, $artista,);
             $this->duracion = $duracion;
             
         }
