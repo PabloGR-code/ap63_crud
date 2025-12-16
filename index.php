@@ -87,9 +87,9 @@ $musica = $gestor->listar();
         <td>
             <!-- Botón Editar -->
             <form method="POST" action="index.php?accion=editar" style="display:inline;">
-                <input type="hidden" name="id" value="<?= $p->getId() ?>">
-                Titulo: <input type="text" name="nombre" value="<?= $p->getTitulo() ?>" required>
-                Artista: <input type="text" name="precio" value="<?= $p->getArtista() ?>" required>
+                <input type="hidden" name="id" value="<?= $musica->getId() ?>">
+                Titulo: <input type="text" name="nombre" value="<?= $musica->getTitulo() ?>" required>
+                Artista: <input type="text" name="precio" value="<?= $musica->getArtista() ?>" required>
                 <button type="submit">Editar</button>
             </form>
 
