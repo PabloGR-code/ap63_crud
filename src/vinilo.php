@@ -4,8 +4,8 @@
 
         protected $rpm; //velocidad que se reproduce el vinilo
 
-        public function __construct($rpm="",$titulo="", $artista="", $id="") {
-            parent::__construct($titulo, $artista, $id);
+        public function __construct($id="", $rpm="",$titulo="", $artista="") {
+            parent::__construct($id, $titulo, $artista);
             $this->rpm = $rpm;
             
         }
