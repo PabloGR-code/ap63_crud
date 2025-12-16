@@ -79,11 +79,11 @@ $musica = $gestor->listar();
         <th>Acciones</th>
     </tr>
 
-    <?php foreach ($musica as $m): ?>
+    <?php foreach ($musica as $musica): ?>
     <tr>
-        <td><?= $m->getId() ?></td>
-        <td><?= $m->getTitulo() ?></td>
-        <td><?= $m->getArtista() ?></td>
+        <td><?= $musica->getId() ?></td>
+        <td><?= $musica->getTitulo() ?></td>
+        <td><?= $musica->getArtista() ?></td>
         <td>
             <!-- Botón Editar -->
             <form method="POST" action="index.php?accion=editar" style="display:inline;">
