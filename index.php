@@ -7,7 +7,7 @@ $gestor = new Gestor();
 // OPERACIONES DEL CRUD
 $accion = $_GET['accion'] ?? null;
 
-if ($accion === 'crear') {
+if ($accion === 'crear'){
     $id = uniqid();
     $titulo = $_POST['titulo'];
     $artista = $_POST['artista'];
@@ -75,7 +75,7 @@ $musica = $gestor->listar();
     <tr>
         <th>ID</th>
         <th>Nombre</th>
-        <th>Precio</th>
+        <th>Artista</th>
         <th>Acciones</th>
     </tr>
 
@@ -88,8 +88,8 @@ $musica = $gestor->listar();
             <!-- Botón Editar -->
             <form method="POST" action="index.php?accion=editar" style="display:inline;">
                 <input type="hidden" name="id" value="<?= $musica->getId() ?>">
-                Titulo: <input type="text" name="nombre" value="<?= $musica->getTitulo() ?>" required>
-                Artista: <input type="text" name="precio" value="<?= $musica->getArtista() ?>" required>
+                Titulo: <input type="text" name="titulo" value="<?= $musica->getTitulo() ?>" required>
+                Artista: <input type="text" name="artista" value="<?= $musica->getArtista() ?>" required>
                 <button type="submit">Editar</button>
             </form>
 
